@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة هياكل البيانات | Data Structures MCQs</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+            english: ['Inter', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    .ltr-block {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .progress-bar {
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.55); }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="navHomeBtn" type="button" class="flex items-center gap-2.5 text-right group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-cyan-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="6" cy="14" r="2.5"></circle>
+            <circle cx="18" cy="14" r="2.5"></circle>
+            <line x1="10.2" y1="6.8" x2="7.5" y2="12"></line>
+            <line x1="13.8" y1="6.8" x2="16.5" y2="12"></line>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">بنك أسئلة هياكل البيانات</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">187 سؤال • اختبارين بدون تكرار (94 + 93)</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" title="تبديل المظهر" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="homeView" class="space-y-6 fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-teal-600 via-teal-700 to-cyan-700 text-white p-6 sm:p-8 shadow-lg">
+        <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-10 -bottom-20 w-56 h-56 rounded-full bg-cyan-300/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
+              <svg class="w-3.5 h-3.5 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+              <span id="noDupBadge">تم التحقق: 0 أسئلة مكررة بين الاختبارين (94 + 93 = 187)</span>
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">اختبار Data Structures التفاعلي</h1>
+            <p class="text-teal-50 text-sm sm:text-base leading-relaxed">
+              جميع الـ <strong>187 سؤال</strong> من ملف <strong>Revision 2.pdf</strong> مقسّمة عشوائياً إلى اختبارين متساويين بدون أي تكرار (<strong>94 سؤال</strong> في الاختبار الأول و<strong>93 سؤال</strong> في الثاني)، مع رسمة الـ <strong>Visual Tree</strong> التوضيحية تلقائياً في أسئلتها.
+            </p>
+          </div>
+          <div class="flex flex-wrap md:flex-col gap-2.5 shrink-0">
+            <button id="reshuffleAllBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-teal-800 font-bold text-sm hover:bg-teal-50 shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              توزيع عشوائي جديد (94 / 93)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">إجمالي الأسئلة</div>
+          <div class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">187</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">8 موضوعات وفصول</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الاختبارات المكتملة</div>
+          <div id="statCompleted" class="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">0 / 2</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">بدون أي تكرار</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الأخطاء المسجلة</div>
+          <div id="statMistakes" class="mt-1 text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">متاحة لإعادة الاختبار</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">أعلى نسبة</div>
+          <div id="statBest" class="mt-1 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">—</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">من الاختبارات المكتملة</div>
+        </div>
+      </div>
+
+      <!-- Quiz Settings Toggles -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+          <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.32.13.66.2 1 .2H21a2 2 0 1 1 0 4h-.09c-.34 0-.68.07-1 .2a1.65 1.65 0 0 0-1 1.51z"></path>
+          </svg>
+          إعدادات الاختبار:
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="instantFeedbackToggle" type="checkbox" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 dark:border-slate-600" />
+            <span class="text-slate-700 dark:text-slate-300">التصحيح الفوري أثناء الحل</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="shuffleOptionsToggle" type="checkbox" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 dark:border-slate-600" checked />
+            <span class="text-slate-700 dark:text-slate-300">خلط ترتيب الاختيارات (A–D)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Two Main Exam Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="examCardsContainer"></div>
+
+      <!-- Saved Mistakes Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+              مراجعة الأخطاء المحفوظة
+            </span>
+            <span id="mistakesCountPill" class="text-xs font-bold text-slate-500 dark:text-slate-400">0 سؤال</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            تُجمع هنا كل الأسئلة التي أخطأت فيها من الاختبارين لتعيد حلها وتتأكد من تثبيت الإجابة الصحيحة.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="startMistakesQuizBtn" type="button" disabled class="py-2.5 px-5 rounded-xl font-bold text-sm transition-all bg-rose-600 text-white hover:bg-rose-700 disabled:bg-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-800 dark:disabled:text-slate-500 disabled:cursor-not-allowed">
+            ابدأ مراجعة الأخطاء
+          </button>
+          <button id="clearMistakesBtn" type="button" disabled title="مسح سجل الأخطاء" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapters Overview -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+        <div class="text-sm font-extrabold text-slate-800 dark:text-slate-200">توزيع الأسئلة على الفصول (للمراجعة السريعة):</div>
+        <div id="chaptersOverview" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden space-y-5 fade-in">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="exitQuizBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" title="حفظ والعودة للرئيسية">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <div>
+              <h2 id="quizTitle" class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">الاختبار الأول</h2>
+              <div class="text-xs text-slate-500 dark:text-slate-400" id="quizSubtitle">سؤال 1 من 94</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 tabular-nums">
+              <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="timerDisplay">00:00</span>
+            </div>
+            <button id="toggleGridBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span class="hidden sm:inline">خريطة الأسئلة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <span id="answeredCountLabel">تمت الإجابة على 0</span>
+            <span id="progressPctLabel">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="quizProgressBar" class="progress-bar h-full rounded-full bg-gradient-to-l from-teal-500 to-cyan-600" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Navigator Grid -->
+      <div id="questionGridPanel" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span class="font-bold text-slate-700 dark:text-slate-200">اضغط على رقم السؤال للانتقال إليه:</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-teal-600 inline-block"></span> مجاب</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> محدد للمراجعة</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded border border-slate-300 dark:border-slate-600 inline-block"></span> غير مجاب</span>
+          </div>
+        </div>
+        <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-2 max-h-60 overflow-y-auto p-1"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="qIndexBadge" class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-bold text-xs">سؤال #1</span>
+            <span id="qOrigIdBadge" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs ltr-block">Q1</span>
+            <span id="qChapterBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 ltr-block">Ch 1</span>
+          </div>
+          <button id="flagBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span id="flagBtnText">تحديد للمراجعة</span>
+          </button>
+        </div>
+
+        <div id="questionText" class="ltr-block text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed"></div>
+
+        <!-- Visual Tree SVG Diagram (only shown for Q149–Q160) -->
+        <div id="visualTreeBox" class="hidden rounded-2xl border border-cyan-200 dark:border-cyan-900/60 bg-slate-50 dark:bg-slate-800/60 p-4 flex flex-col items-center">
+          <div class="text-xs font-bold text-cyan-700 dark:text-cyan-300 mb-2">Visual Tree Diagram (Q1–Q7)</div>
+          <svg viewBox="0 0 360 190" class="w-full max-w-sm h-auto" aria-label="Binary tree Q1 root, Q2 and Q3 children, Q4 Q5 under Q2, Q6 Q7 under Q3">
+            <!-- Edges -->
+            <g stroke="currentColor" stroke-width="2.5" class="text-slate-400 dark:text-slate-500">
+              <line x1="180" y1="30" x2="100" y2="95"></line>
+              <line x1="180" y1="30" x2="260" y2="95"></line>
+              <line x1="100" y1="95" x2="55" y2="160"></line>
+              <line x1="100" y1="95" x2="145" y2="160"></line>
+              <line x1="260" y1="95" x2="215" y2="160"></line>
+              <line x1="260" y1="95" x2="305" y2="160"></line>
+            </g>
+            <!-- Nodes -->
+            <g font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <circle cx="180" cy="30" r="21" class="fill-teal-100 stroke-teal-700 dark:fill-teal-900 dark:stroke-teal-300" stroke-width="2.2"></circle>
+              <text x="180" y="30" class="fill-slate-900 dark:fill-white">Q1</text>
+
+              <circle cx="100" cy="95" r="21" class="fill-cyan-100 stroke-cyan-700 dark:fill-cyan-900 dark:stroke-cyan-300" stroke-width="2.2"></circle>
+              <text x="100" y="95" class="fill-slate-900 dark:fill-white">Q2</text>
+
+              <circle cx="260" cy="95" r="21" class="fill-cyan-100 stroke-cyan-700 dark:fill-cyan-900 dark:stroke-cyan-300" stroke-width="2.2"></circle>
+              <text x="260" y="95" class="fill-slate-900 dark:fill-white">Q3</text>
+
+              <circle cx="55" cy="160" r="20" class="fill-sky-100 stroke-sky-700 dark:fill-sky-900 dark:stroke-sky-300" stroke-width="2.2"></circle>
+              <text x="55" y="160" class="fill-slate-900 dark:fill-white">Q4</text>
+
+              <circle cx="145" cy="160" r="20" class="fill-sky-100 stroke-sky-700 dark:fill-sky-900 dark:stroke-sky-300" stroke-width="2.2"></circle>
+              <text x="145" y="160" class="fill-slate-900 dark:fill-white">Q5</text>
+
+              <circle cx="215" cy="160" r="20" class="fill-sky-100 stroke-sky-700 dark:fill-sky-900 dark:stroke-sky-300" stroke-width="2.2"></circle>
+              <text x="215" y="160" class="fill-slate-900 dark:fill-white">Q6</text>
+
+              <circle cx="305" cy="160" r="20" class="fill-sky-100 stroke-sky-700 dark:fill-sky-900 dark:stroke-sky-300" stroke-width="2.2"></circle>
+              <text x="305" y="160" class="fill-slate-900 dark:fill-white">Q7</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="optionsContainer" class="space-y-3 ltr-block"></div>
+        <div id="instantFeedbackBox" class="hidden rounded-2xl p-4 text-sm font-semibold border"></div>
+
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              السابق
+            </button>
+            <button id="nextBtn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition-colors">
+              التالي
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <button id="finishQuizBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+            إنهاء الاختبار وعرض النتيجة
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-400 text-center hidden sm:block">
+          اختصارات لوحة المفاتيح: <span class="ltr-block inline-block font-semibold">1–4</span> أو <span class="ltr-block inline-block font-semibold">A–D</span> للاختيار • <span class="ltr-block inline-block font-semibold">Enter / ←</span> للتالي • <span class="ltr-block inline-block font-semibold">→</span> للسابق
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS VIEW ==================== -->
+    <section id="resultsView" class="hidden space-y-6 fade-in">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke-width="10" class="fill-none stroke-slate-100 dark:stroke-slate-800"></circle>
+              <circle id="scoreRing" cx="60" cy="60" r="52" stroke-width="10" stroke-linecap="round" class="fill-none stroke-teal-600 transition-all duration-700" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="resultPct" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">0%</span>
+              <span id="resultGrade" class="text-xs font-bold text-teal-600 dark:text-teal-400 mt-0.5">—</span>
+            </div>
+          </div>
+
+          <div class="flex-1 text-center md:text-right space-y-4 w-full">
+            <div>
+              <div id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">نتيجة الاختبار</div>
+              <p id="resultMessage" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 p-3 text-center">
+                <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">صحيحة</div>
+                <div id="resCorrect" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">0</div>
+              </div>
+              <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-3 text-center">
+                <div class="text-xs font-semibold text-rose-700 dark:text-rose-300">خاطئة</div>
+                <div id="resWrong" class="text-xl font-extrabold text-rose-700 dark:text-rose-300 mt-0.5">0</div>
+              </div>
+              <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 p-3 text-center">
+                <div class="text-xs font-semibold text-amber-700 dark:text-amber-300">غير مجابة</div>
+                <div id="resSkipped" class="text-xl font-extrabold text-amber-700 dark:text-amber-300 mt-0.5">0</div>
+              </div>
+              <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-3 text-center">
+                <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">الوقت المستغرق</div>
+                <div id="resTime" class="text-xl font-extrabold text-slate-800 dark:text-white mt-0.5 tabular-nums">00:00</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-1">
+              <button id="retakeWrongBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition-colors hidden">
+                إعادة اختبار الأخطاء فقط
+              </button>
+              <button id="retakeSameBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition-colors">
+                إعادة الاختبار (ترتيب عشوائي جديد)
+              </button>
+              <button id="goOtherExamBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 font-bold text-sm hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-colors hidden">
+                الانتقال للاختبار الآخر
+              </button>
+              <button id="backToHomeFromResBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                العودة للرئيسية
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Breakdown -->
+      <div id="chapterBreakdownCard" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white">أداؤك حسب الفصل</h3>
+        <div id="chapterBreakdownBars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <!-- Detailed Question Review -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">مراجعة الإجابات والأخطاء</h3>
+          <div class="flex flex-wrap gap-2" id="reviewFilters">
+            <button type="button" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors">الأخطاء فقط</button>
+            <button type="button" data-filter="skipped" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors">غير المجابة</button>
+            <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors">الصحيحة</button>
+            <button type="button" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors">الكل</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-4 fade-in">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">تأكيد</h3>
+      <p id="modalBody" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">إلغاء</button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-sm font-bold text-white transition-colors">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-lg"></div>
+
+  <script>
+    const RAW_DATA = {"main": [{"chapter": "Ch 1: Arrays", "q": "What is the definition of a Data Structure?", "opts": ["A programming language used for web development", "A way of organizing and storing data for efficient access and modification", "A type of computer hardware", "A mathematical equation"], "ans": 1, "treeSvg": false, "id": "Q1", "num": 1}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is NOT listed as an example of a data structure?", "opts": ["Arrays", "Linked Lists", "Compilers", "Trees"], "ans": 2, "treeSvg": false, "id": "Q2", "num": 2}, {"chapter": "Ch 1: Arrays", "q": "An Abstract Data Type (ADT) specifies the behavior of a data type without specifying what?", "opts": ["The programming language", "The operations to be performed", "The implementation details", "The logical description"], "ans": 2, "treeSvg": false, "id": "Q3", "num": 3}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is an example of an Abstract Data Type?", "opts": ["Integer", "Float", "Stack", "Character"], "ans": 2, "treeSvg": false, "id": "Q4", "num": 4}, {"chapter": "Ch 1: Arrays", "q": "In an ADT, what do operations typically include?", "opts": ["Insertion, Deletion, Access, Update", "Compilation, Execution, Debugging", "Saving, Loading, Printing", "Encrypting, Decrypting"], "ans": 0, "treeSvg": false, "id": "Q5", "num": 5}, {"chapter": "Ch 1: Arrays", "q": "A Stack operates on which principle?", "opts": ["First In, First Out (FIFO)", "Last In, First Out (LIFO)", "Random Access", "Priority Based"], "ans": 1, "treeSvg": false, "id": "Q6", "num": 6}, {"chapter": "Ch 1: Arrays", "q": "Which operation is used to add an element to a Stack?", "opts": ["enqueue(x)", "add(x)", "push(x)", "insert(x)"], "ans": 2, "treeSvg": false, "id": "Q7", "num": 7}, {"chapter": "Ch 1: Arrays", "q": "A Queue operates on which principle?", "opts": ["Last In, First Out (LIFO)", "First In, First Out (FIFO)", "Hierarchical", "Random Access"], "ans": 1, "treeSvg": false, "id": "Q8", "num": 8}, {"chapter": "Ch 1: Arrays", "q": "Which operation removes an element from the front of a Queue?", "opts": ["pop()", "dequeue()", "push()", "peek()"], "ans": 1, "treeSvg": false, "id": "Q9", "num": 9}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is a characteristic of Primitive Data Types?", "opts": ["They are complex and user-defined", "They store multiple values", "They store single values and are predefined by the language", "They are reference types"], "ans": 2, "treeSvg": false, "id": "Q10", "num": 10}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is a Primitive Data Type?", "opts": ["String", "Array", "int", "Class"], "ans": 2, "treeSvg": false, "id": "Q11", "num": 11}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is a Non-Primitive Data Type?", "opts": ["boolean", "char", "float", "String"], "ans": 3, "treeSvg": false, "id": "Q12", "num": 12}, {"chapter": "Ch 1: Arrays", "q": "How are Non-Primitive Data Types typically stored in memory?", "opts": ["Directly as values", "As references (memory addresses)", "As binary code only", "They are not stored in memory"], "ans": 1, "treeSvg": false, "id": "Q13", "num": 13}, {"chapter": "Ch 1: Arrays", "q": "Which of the following describes a Linear Data Structure?", "opts": ["Elements are arranged in a hierarchy", "Elements are arranged sequentially", "Elements form a network", "Elements have multiple levels"], "ans": 1, "treeSvg": false, "id": "Q14", "num": 14}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is an example of a Linear Data Structure?", "opts": ["Tree", "Graph", "Linked List", "Binary Search Tree"], "ans": 2, "treeSvg": false, "id": "Q15", "num": 15}, {"chapter": "Ch 1: Arrays", "q": "Which of the following is an example of a Non-Linear Data Structure?", "opts": ["Array", "Stack", "Queue", "Graph"], "ans": 3, "treeSvg": false, "id": "Q16", "num": 16}, {"chapter": "Ch 1: Arrays", "q": "How is traversal typically described in a Non-Linear Data Structure?", "opts": ["Simple, one after another", "Complex, requiring recursion or specific algorithms", "Impossible", "Sequential"], "ans": 1, "treeSvg": false, "id": "Q17", "num": 17}, {"chapter": "Ch 1: Arrays", "q": "What is the primary characteristic of an Array?", "opts": ["Elements are linked using pointers", "Elements are stored in non-contiguous memory", "Elements are of the same data type stored in contiguous memory", "Elements are hierarchical"], "ans": 2, "treeSvg": false, "id": "Q18", "num": 18}, {"chapter": "Ch 1: Arrays", "q": "In C++, what is the starting index of an array?", "opts": ["1", "-1", "0", "10"], "ans": 2, "treeSvg": false, "id": "Q19", "num": 19}, {"chapter": "Ch 1: Arrays", "q": "Given the syntax data_type array_name[size];, what does size represent?", "opts": ["The data type of the elements", "The name of the array", "The number of elements the array can hold", "The memory address"], "ans": 2, "treeSvg": false, "id": "Q20", "num": 20}, {"chapter": "Ch 1: Arrays", "q": "Which of the following correctly initializes an array of 5 integers in C++?", "opts": ["int numbers[5] = (10, 20, 30, 40, 50);", "int numbers[5] = {10, 20, 30, 40, 50};", "int numbers = {10, 20, 30, 40, 50};", "array numbers[5] = {10, 20, 30, 40, 50};"], "ans": 1, "treeSvg": false, "id": "Q21", "num": 21}, {"chapter": "Ch 1: Arrays", "q": "In the array int numbers[5] = {10, 20, 30, 40, 50};, how do you access the third element?", "opts": ["numbers[1]", "numbers[2]", "numbers[3]", "numbers[4]"], "ans": 1, "treeSvg": false, "id": "Q22", "num": 22}, {"chapter": "Ch 1: Arrays", "q": "What is the output of cout << numbers[0]; if int numbers[5] = {10, 20, 30, 40, 50};?", "opts": ["10", "20", "0", "50"], "ans": 0, "treeSvg": false, "id": "Q23", "num": 23}, {"chapter": "Ch 1: Arrays", "q": "Which loop is commonly used to traverse an array?", "opts": ["while loop", "do-while loop", "for loop", "switch statement"], "ans": 2, "treeSvg": false, "id": "Q24", "num": 24}, {"chapter": "Ch 1: Arrays", "q": "In the array traversal code for(int i = 0; i < 5; i++), what is the purpose of i < 5?", "opts": ["To access the array elements", "To ensure the loop does not go out of bounds", "To initialize the array", "To declare the array size"], "ans": 1, "treeSvg": false, "id": "Q25", "num": 25}, {"chapter": "Ch 2: Linked List", "q": "What is a linked list?", "opts": ["A linear data structure whose nodes are stored in contiguous memory", "A linear data structure whose nodes are not stored in contiguous memory and are linked by pointers", "A non-linear hierarchical structure", "A primitive data type"], "ans": 1, "treeSvg": false, "id": "Q26", "num": 26}, {"chapter": "Ch 2: Linked List", "q": "In a linked list, elements are connected using:", "opts": ["Arrays", "Pointers", "Indexes", "Functions"], "ans": 1, "treeSvg": false, "id": "Q27", "num": 27}, {"chapter": "Ch 2: Linked List", "q": "What is a node in a linked list?", "opts": ["The first element only", "A fundamental element containing data and a link to the next node", "A pointer to the list", "A temporary variable"], "ans": 1, "treeSvg": false, "id": "Q28", "num": 28}, {"chapter": "Ch 2: Linked List", "q": "What does the head pointer in a linked list point to?", "opts": ["The last node", "The first node", "The previous node", "NULL always"], "ans": 1, "treeSvg": false, "id": "Q29", "num": 29}, {"chapter": "Ch 2: Linked List", "q": "What does the head mark in a linked list?", "opts": ["The end of the list", "The middle of the list", "The beginning of the list", "The tail of the list"], "ans": 2, "treeSvg": false, "id": "Q30", "num": 30}, {"chapter": "Ch 2: Linked List", "q": "A singly linked list allows traversal in:", "opts": ["Both forward and backward directions", "One direction only, from head to end", "A circular direction only", "Random order"], "ans": 1, "treeSvg": false, "id": "Q31", "num": 31}, {"chapter": "Ch 2: Linked List", "q": "In a singly linked list, each node contains data and a reference to:", "opts": ["The previous node", "The next node", "The head only", "The tail only"], "ans": 1, "treeSvg": false, "id": "Q32", "num": 32}, {"chapter": "Ch 2: Linked List", "q": "In a singly linked list, adding or removing tasks involves adjusting the:", "opts": ["Data of the head node only", "'next' reference of the preceding node", "Tail pointer only", "Array index"], "ans": 1, "treeSvg": false, "id": "Q33", "num": 33}, {"chapter": "Ch 2: Linked List", "q": "Which real-world example is given for a singly linked list?", "opts": ["Social network connections", "Web browser back/forward navigation history", "Google Maps connections", "Binary search tree"], "ans": 1, "treeSvg": false, "id": "Q34", "num": 34}, {"chapter": "Ch 2: Linked List", "q": "A doubly linked list node contains how many references?", "opts": ["One", "Two", "Three", "None"], "ans": 1, "treeSvg": false, "id": "Q35", "num": 35}, {"chapter": "Ch 2: Linked List", "q": "In a doubly linked list, the two references point to:", "opts": ["The head and tail only", "The next node and the previous node", "Data and index", "First and last nodes only"], "ans": 1, "treeSvg": false, "id": "Q36", "num": 36}, {"chapter": "Ch 2: Linked List", "q": "A doubly linked list allows traversal:", "opts": ["Only forward", "Only backward", "In both forward and backward directions", "Only in a circle"], "ans": 2, "treeSvg": false, "id": "Q37", "num": 37}, {"chapter": "Ch 2: Linked List", "q": "In a circular linked list, the last node points to:", "opts": ["NULL", "The first node", "The previous node only", "Itself only"], "ans": 1, "treeSvg": false, "id": "Q38", "num": 38}, {"chapter": "Ch 2: Linked List", "q": "What does a circular linked list form?", "opts": ["A hierarchy", "A network", "A circle or endless cycle of node traversal", "A contiguous array"], "ans": 2, "treeSvg": false, "id": "Q39", "num": 39}, {"chapter": "Ch 2: Linked List", "q": "In a singly linked list node, the two parts are:", "opts": ["Head and tail", "Data and next pointer", "Index and value", "Previous and next"], "ans": 1, "treeSvg": false, "id": "Q40", "num": 40}, {"chapter": "Ch 2: Linked List", "q": "In the C++ Node implementation, the data member is:", "opts": ["Node* next", "int data", "LinkedList head", "void insertAtBeginning"], "ans": 1, "treeSvg": false, "id": "Q41", "num": 41}, {"chapter": "Ch 2: Linked List", "q": "In the Node structure, the next pointer is declared as:", "opts": ["int* next", "Node* next", "Node next", "void* data"], "ans": 1, "treeSvg": false, "id": "Q42", "num": 42}, {"chapter": "Ch 2: Linked List", "q": "In the LinkedList class implementation, the private pointers are:", "opts": ["head and next", "head and tail", "data and tail", "newNode and tail"], "ans": 1, "treeSvg": false, "id": "Q43", "num": 43}, {"chapter": "Ch 2: Linked List", "q": "The LinkedList constructor initializes head and tail to:", "opts": ["0", "nullptr", "newNode", "head"], "ans": 1, "treeSvg": false, "id": "Q44", "num": 44}, {"chapter": "Ch 2: Linked List", "q": "Which of the following is listed as a main singly linked list operation?", "opts": ["Compilation", "Traversal", "Encryption", "Indexing"], "ans": 1, "treeSvg": false, "id": "Q45", "num": 45}, {"chapter": "Ch 2: Linked List", "q": "Which insertion positions are listed for singly linked list operations?", "opts": ["Beginning, end, and specific position", "Only beginning", "Only end", "Before head only"], "ans": 0, "treeSvg": false, "id": "Q46", "num": 46}, {"chapter": "Ch 2: Linked List", "q": "Which deletion positions are listed for singly linked list operations?", "opts": ["Beginning, end, and specific position", "Only beginning", "Only end", "Only after tail"], "ans": 0, "treeSvg": false, "id": "Q47", "num": 47}, {"chapter": "Ch 2: Linked List", "q": "What is the first step in insertion at the beginning of a singly linked list?", "opts": ["Delete the head node", "Create a new node", "Traverse the list", "Set tail to NULL"], "ans": 1, "treeSvg": false, "id": "Q48", "num": 48}, {"chapter": "Ch 2: Linked List", "q": "After creating a new node for insertion at the beginning, its next pointer should point to:", "opts": ["The tail", "The current head", "NULL always", "Itself"], "ans": 1, "treeSvg": false, "id": "Q49", "num": 49}, {"chapter": "Ch 2: Linked List", "q": "When inserting at the beginning into an empty singly linked list, the correct update is:", "opts": ["head = newNode only", "tail = newNode only", "head = tail = newNode", "newNode->next = head"], "ans": 2, "treeSvg": false, "id": "Q50", "num": 50}, {"chapter": "Ch 3: Recursion", "q": "Recursion is best defined as:", "opts": ["Solving a problem by storing all values in an array", "Solving a problem by reducing it to smaller versions of itself", "Solving a problem using only iterative loops", "Solving a problem by ignoring base cases"], "ans": 1, "treeSvg": false, "id": "Q51", "num": 51}, {"chapter": "Ch 3: Recursion", "q": "In the recursive definition of factorial, the base case is:", "opts": ["0! = 1", "n! = n × (n − 1)!", "n! = n × n", "1! = 0"], "ans": 0, "treeSvg": false, "id": "Q52", "num": 52}, {"chapter": "Ch 3: Recursion", "q": "In the recursive definition of factorial, the general case is:", "opts": ["0! = 1", "n! = n × (n − 1)! if n > 0", "n! = n + (n − 1)!", "n! = 1 for all n"], "ans": 1, "treeSvg": false, "id": "Q53", "num": 53}, {"chapter": "Ch 3: Recursion", "q": "A base case in a recursive definition is:", "opts": ["A case solved indirectly using recursion", "A case for which the solution is obtained directly", "A case that always causes infinite recursion", "A case that calls another function"], "ans": 1, "treeSvg": false, "id": "Q54", "num": 54}, {"chapter": "Ch 3: Recursion", "q": "A general case in a recursive definition is:", "opts": ["A case for which the solution is obtained indirectly using recursion", "A case with no solution", "A case that stops recursion", "A case that uses only iteration"], "ans": 0, "treeSvg": false, "id": "Q55", "num": 55}, {"chapter": "Ch 3: Recursion", "q": "Every recursive definition must have:", "opts": ["Only a general case", "One or more base cases", "No limiting conditions", "Only iterative statements"], "ans": 1, "treeSvg": false, "id": "Q56", "num": 56}, {"chapter": "Ch 3: Recursion", "q": "What stops recursion?", "opts": ["The general case", "The recursive call", "The base case", "The loop counter"], "ans": 2, "treeSvg": false, "id": "Q57", "num": 57}, {"chapter": "Ch 3: Recursion", "q": "A recursive function is a function that:", "opts": ["Calls another unrelated function", "Calls itself", "Cannot return a value", "Uses only arrays"], "ans": 1, "treeSvg": false, "id": "Q58", "num": 58}, {"chapter": "Ch 3: Recursion", "q": "In the factorial recursive function, what is returned when num == 0?", "opts": ["0", "1", "num", "num − 1"], "ans": 1, "treeSvg": false, "id": "Q59", "num": 59}, {"chapter": "Ch 3: Recursion", "q": "In the execution of fact(4), what does fact(0) return?", "opts": ["0", "1", "4", "24"], "ans": 1, "treeSvg": false, "id": "Q60", "num": 60}, {"chapter": "Ch 3: Recursion", "q": "Logically, a recursive function has:", "opts": ["No copies of itself", "Exactly one copy of itself", "An unlimited number of copies of itself", "Only two copies of itself"], "ans": 2, "treeSvg": false, "id": "Q61", "num": 61}, {"chapter": "Ch 3: Recursion", "q": "Every call to a recursive function has its own:", "opts": ["Code, set of parameters, and local variables", "Only a return value", "Only a global variable", "Only an array index"], "ans": 0, "treeSvg": false, "id": "Q62", "num": 62}, {"chapter": "Ch 3: Recursion", "q": "A directly recursive function is one that:", "opts": ["Calls another function only", "Calls itself", "Never calls any function", "Uses only iteration"], "ans": 1, "treeSvg": false, "id": "Q63", "num": 63}, {"chapter": "Ch 3: Recursion", "q": "An indirectly recursive function:", "opts": ["Calls itself immediately", "Calls another function, eventually resulting in the original function call", "Cannot have a base case", "Always causes infinite recursion"], "ans": 1, "treeSvg": false, "id": "Q64", "num": 64}, {"chapter": "Ch 3: Recursion", "q": "A tail recursive function is one in which the last statement executed is:", "opts": ["A return of 0", "The recursive call", "An array declaration", "A loop"], "ans": 1, "treeSvg": false, "id": "Q65", "num": 65}, {"chapter": "Ch 3: Recursion", "q": "Infinite recursion occurs if:", "opts": ["Every recursive call results in another recursive call", "A base case is reached", "The function returns immediately", "The function uses iteration"], "ans": 0, "treeSvg": false, "id": "Q66", "num": 66}, {"chapter": "Ch 3: Recursion", "q": "Infinite recursion can lead to:", "opts": ["Faster execution always", "Abnormal termination when the system runs out of memory", "Automatic conversion to iteration", "No function calls"], "ans": 1, "treeSvg": false, "id": "Q67", "num": 67}, {"chapter": "Ch 3: Recursion", "q": "Which is a requirement to design a recursive function?", "opts": ["Ignore limiting conditions", "Identify base cases and provide direct solutions to them", "Avoid identifying general cases", "Use only global variables"], "ans": 1, "treeSvg": false, "id": "Q68", "num": 68}, {"chapter": "Ch 3: Recursion", "q": "For the Fibonacci sequence, for n ≥ 3, the nth number is given by:", "opts": ["a_n = a_{n−1} − a_{n−2}", "a_n = a_{n−1} + a_{n−2}", "a_n = a_{n−1} × a_{n−2}", "a_n = n + 1"], "ans": 1, "treeSvg": false, "id": "Q69", "num": 69}, {"chapter": "Ch 3: Recursion", "q": "In the recursive Fibonacci function rFibNum(a, b, n), if n == 1, the function returns:", "opts": ["a", "b", "n", "a + b"], "ans": 0, "treeSvg": false, "id": "Q70", "num": 70}, {"chapter": "Ch 3: Recursion", "q": "In the recursive Fibonacci function rFibNum(a, b, n), if n == 2, the function returns:", "opts": ["a", "b", "n − 1", "a + b"], "ans": 1, "treeSvg": false, "id": "Q71", "num": 71}, {"chapter": "Ch 3: Recursion", "q": "In the recursive Fibonacci function rFibNum(a, b, n), if n > 2, the function returns:", "opts": ["rFibNum(a, b, n − 1) + rFibNum(a, b, n − 2)", "rFibNum(a, b, n − 1) − rFibNum(a, b, n − 2)", "rFibNum(a, b, n) + rFibNum(a, b, n − 1)", "a + b + n"], "ans": 0, "treeSvg": false, "id": "Q72", "num": 72}, {"chapter": "Ch 3: Recursion", "q": "Based on the execution diagram, rFibNum(2, 3, 4) returns:", "opts": ["5", "6", "8", "3"], "ans": 2, "treeSvg": false, "id": "Q73", "num": 73}, {"chapter": "Ch 3: Recursion", "q": "When finding the largest element in an array recursively, if the list length is 1, the largest element is:", "opts": ["0", "The one element itself", "Undefined", "Always the last array element"], "ans": 1, "treeSvg": false, "id": "Q74", "num": 74}, {"chapter": "Ch 4: Stack", "q": "A stack is a linear collection of elements that follows which order?", "opts": ["First In, First Out (FIFO)", "Last In, First Out (LIFO)", "Random In, Random Out", "First In, Last Out"], "ans": 1, "treeSvg": false, "id": "Q75", "num": 75}, {"chapter": "Ch 4: Stack", "q": "In a stack, the last element added is:", "opts": ["The last one to be removed", "The first one to be removed", "Never removed", "Always at the bottom"], "ans": 1, "treeSvg": false, "id": "Q76", "num": 76}, {"chapter": "Ch 4: Stack", "q": "Which real-world example is used to describe a stack?", "opts": ["A queue of people", "A pile of plates", "A tree branch", "A graph network"], "ans": 1, "treeSvg": false, "id": "Q77", "num": 77}, {"chapter": "Ch 4: Stack", "q": "A stack is classified as which type of data structure?", "opts": ["Non-linear", "Linear", "Hierarchical", "Network"], "ans": 1, "treeSvg": false, "id": "Q78", "num": 78}, {"chapter": "Ch 4: Stack", "q": "The two main operations of a stack are:", "opts": ["enqueue and dequeue", "push and pop", "insert and delete", "add and remove"], "ans": 1, "treeSvg": false, "id": "Q79", "num": 79}, {"chapter": "Ch 4: Stack", "q": "The push operation adds an element to the:", "opts": ["Bottom of the stack", "Top of the stack", "Middle of the stack", "Rear of the stack"], "ans": 1, "treeSvg": false, "id": "Q80", "num": 80}, {"chapter": "Ch 4: Stack", "q": "The pop operation removes an element from the:", "opts": ["Bottom of the stack", "Top of the stack", "Front of the stack", "Rear of the stack"], "ans": 1, "treeSvg": false, "id": "Q81", "num": 81}, {"chapter": "Ch 4: Stack", "q": "In an array implementation of a stack, the variable top contains:", "opts": ["The maximum size of the array", "The index of the topmost filled element", "The value of the top element", "The number of elements minus one"], "ans": 1, "treeSvg": false, "id": "Q82", "num": 82}, {"chapter": "Ch 4: Stack", "q": "When a stack is initially empty in an array implementation, top is usually set to:", "opts": ["0", "1", "-1", "MAX"], "ans": 2, "treeSvg": false, "id": "Q83", "num": 83}, {"chapter": "Ch 4: Stack", "q": "The first element inserted into an empty array-based stack goes to which index?", "opts": ["-1", "0", "1", "MAX"], "ans": 1, "treeSvg": false, "id": "Q84", "num": 84}, {"chapter": "Ch 4: Stack", "q": "After inserting the first element into an empty stack, top becomes:", "opts": ["-1", "0", "1", "MAX"], "ans": 1, "treeSvg": false, "id": "Q85", "num": 85}, {"chapter": "Ch 4: Stack", "q": "Each push operation in an array-based stack:", "opts": ["Decreases top by 1", "Increases top by 1 and inserts at that position", "Leaves top unchanged", "Sets top to -1"], "ans": 1, "treeSvg": false, "id": "Q86", "num": 86}, {"chapter": "Ch 4: Stack", "q": "Pushing data beyond the maximum size of an array-based stack results in:", "opts": ["Data underflow", "Data overflow", "Infinite recursion", "Stack reversal"], "ans": 1, "treeSvg": false, "id": "Q87", "num": 87}, {"chapter": "Ch 4: Stack", "q": "Attempting to pop from an empty stack results in:", "opts": ["Data overflow", "Data underflow", "Stack expansion", "Automatic refill"], "ans": 1, "treeSvg": false, "id": "Q88", "num": 88}, {"chapter": "Ch 4: Stack", "q": "The isFull() function for an array-based stack typically returns:", "opts": ["top == -1", "top == MAX - 1", "top == 0", "top == MAX + 1"], "ans": 1, "treeSvg": false, "id": "Q89", "num": 89}, {"chapter": "Ch 4: Stack", "q": "The isEmpty() function for an array-based stack typically returns:", "opts": ["top == -1", "top == 0", "top == MAX - 1", "top == MAX"], "ans": 0, "treeSvg": false, "id": "Q90", "num": 90}, {"chapter": "Ch 4: Stack", "q": "In the pop operation, after removing the top element, top is:", "opts": ["Incremented by 1", "Decremented by 1", "Set to 0", "Set to -1 always"], "ans": 1, "treeSvg": false, "id": "Q91", "num": 91}, {"chapter": "Ch 4: Stack", "q": "In the push implementation, which statement correctly inserts a value into the array- based stack?", "opts": ["arr[top++] = value;", "arr[++top] = value;", "arr[top] = value;", "arr[--top] = value;"], "ans": 1, "treeSvg": false, "id": "Q92", "num": 92}, {"chapter": "Ch 4: Stack", "q": "In the pop implementation, which expression returns the top element and then decrements top?", "opts": ["arr[++top]", "arr[top--]", "arr[--top]", "arr[top++]"], "ans": 1, "treeSvg": false, "id": "Q93", "num": 93}, {"chapter": "Ch 4: Stack", "q": "A stack can be implemented using:", "opts": ["Only arrays", "Only linked lists", "Arrays or linked lists", "Only trees"], "ans": 2, "treeSvg": false, "id": "Q94", "num": 94}, {"chapter": "Ch 4: Stack", "q": "A stack is an example of:", "opts": ["A primitive data type", "An Abstract Data Type (ADT)", "A non-linear data structure", "A recursive function"], "ans": 1, "treeSvg": false, "id": "Q95", "num": 95}, {"chapter": "Ch 4: Stack", "q": "Which of the following is NOT a stack operation?", "opts": ["push", "pop", "enqueue", "peek"], "ans": 2, "treeSvg": false, "id": "Q96", "num": 96}, {"chapter": "Ch 4: Stack", "q": "Both push and pop operations take place from:", "opts": ["Different ends of the stack", "The same end, usually called top", "The middle of the stack", "The bottom of the stack"], "ans": 1, "treeSvg": false, "id": "Q97", "num": 97}, {"chapter": "Ch 4: Stack", "q": "Stacks are crucial for managing:", "opts": ["Function calls in programming environments", "Database tables", "Graph edges", "Tree roots"], "ans": 0, "treeSvg": false, "id": "Q98", "num": 98}, {"chapter": "Ch 4: Stack", "q": "The top variable in an array-based stack points to:", "opts": ["The bottom of the stack", "The current top position of the stack", "The maximum size of the array", "The first empty position always"], "ans": 1, "treeSvg": false, "id": "Q99", "num": 99}, {"chapter": "Ch 4: Queue", "q": "Which principle governs insertion and deletion operations in a standard queue data structure?", "opts": ["LIFO (Last In First Out)", "FIFO (First In First Out)", "FILO (First In Last Out)", "Random Access Priority"], "ans": 1, "treeSvg": false, "id": "Q100", "num": 100}, {"chapter": "Ch 4: Queue", "q": "In a standard queue data structure, where are elements inserted and removed respectively?", "opts": ["Inserted at the front and removed at the rear", "Inserted at the rear and removed at the front", "Inserted and removed only at the front", "Inserted and removed only at the rear"], "ans": 1, "treeSvg": false, "id": "Q101", "num": 101}, {"chapter": "Ch 4: Queue", "q": "Which type of queue allows insertion and removal of elements from both the front and the rear?", "opts": ["Simple Queue", "Circular Queue", "Priority Queue", "Double-Ended Queue (Deque)"], "ans": 3, "treeSvg": false, "id": "Q102", "num": 102}, {"chapter": "Ch 4: Queue", "q": "In a priority queue, how are elements selected for dequeuing?", "opts": ["Strictly in order of arrival (FIFO)", "Strictly in reverse order of arrival (LIFO)", "Based on associated priority, with highest priority dequeued first", "Alternately from front and rear"], "ans": 2, "treeSvg": false, "id": "Q103", "num": 103}, {"chapter": "Ch 4: Queue", "q": "What is the main limitation of a simple array-based queue after repeated insertions and deletions?", "opts": ["It cannot store integer values", "It may leave non-usable empty space even when no more elements can be enqueued", "It requires a circular pointer from rear to front", "It automatically sorts elements upon insertion"], "ans": 1, "treeSvg": false, "id": "Q104", "num": 104}, {"chapter": "Ch 4: Queue", "q": "In the array-based Simple Queue implementation, what are the initial values of front and rear in the constructor?", "opts": ["front = 0; rear = 0;", "front = -1; rear = -1;", "front = 0; rear = -1;", "front = -1; rear = 0;"], "ans": 1, "treeSvg": false, "id": "Q105", "num": 105}, {"chapter": "Ch 4: Queue", "q": "In the array-based Simple Queue implementation, which condition is checked by isFull()?", "opts": ["rear == SIZE", "front == rear", "rear == SIZE - 1", "front == -1 && rear == -1"], "ans": 2, "treeSvg": false, "id": "Q106", "num": 106}, {"chapter": "Ch 4: Queue", "q": "In the array-based Simple Queue implementation, which condition is checked by isEmpty()?", "opts": ["front == -1 || front > rear", "rear == SIZE - 1", "front == 0 && rear == 0", "front == rear"], "ans": 0, "treeSvg": false, "id": "Q107", "num": 107}, {"chapter": "Ch 4: Queue", "q": "In the array-based Simple Queue enqueue(int element) function, what happens when enqueueing the very first element into an empty queue?", "opts": ["front is decremented to -2 and rear becomes 1", "front is set to 0 and rear is incremented to 0", "front remains -1 and rear is set to SIZE - 1", "elements are shifted right before insertion"], "ans": 1, "treeSvg": false, "id": "Q108", "num": 108}, {"chapter": "Ch 4: Queue", "q": "In the array-based Simple Queue dequeue() function, what happens to front when an element is successfully dequeued?", "opts": ["front is set to -1", "front is decremented by 1", "front is incremented by 1 (front++)", "front is set equal to rear"], "ans": 2, "treeSvg": false, "id": "Q109", "num": 109}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Simple Queue implementation, what are front and rear initialized to in the Queue() constructor?", "opts": ["front = rear = nullptr;", "front = new Node(); rear = nullptr;", "front = nullptr; rear = front;", "front = rear;"], "ans": 0, "treeSvg": false, "id": "Q110", "num": 110}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Simple Queue enqueue(int value) function, how is the queue identified as initially empty?", "opts": ["front == nullptr (or rear == nullptr)", "front->next == nullptr", "rear->next == front", "front == rear && front != nullptr"], "ans": 0, "treeSvg": false, "id": "Q111", "num": 111}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Simple Queue dequeue() function, what happens when the last remaining element is dequeued and front becomes nullptr?", "opts": ["rear is left pointing to the deleted node", "rear is set to nullptr", "front is reset to rear", "a new dummy node is allocated"], "ans": 1, "treeSvg": false, "id": "Q112", "num": 112}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Simple Queue isEmpty() function, which condition is returned?", "opts": ["rear == nullptr", "front == nullptr", "front == rear", "front->next == nullptr"], "ans": 1, "treeSvg": false, "id": "Q113", "num": 113}, {"chapter": "Ch 4: Queue", "q": "How does a Circular Queue perform circular pointer incrementation for rear and front?", "opts": ["By adding SIZE and subtracting 1", "By using modulo division with the queue capacity, such as (rear + 1) % SIZE", "By swapping front and rear pointers", "By shifting all elements toward index 0"], "ans": 1, "treeSvg": false, "id": "Q114", "num": 114}, {"chapter": "Ch 4: Queue", "q": "Why is front > rear NOT a valid indicator of an empty circular queue?", "opts": ["Because front is always greater than rear in circular queues", "Because wrap-around can cause rear to have a smaller index than front while elements are still present", "Because circular queues do not use front or rear indices", "Because rear is always set to -1 after every dequeue"], "ans": 1, "treeSvg": false, "id": "Q115", "num": 115}, {"chapter": "Ch 4: Queue", "q": "In the array-based Circular Queue implementation, which expression is used in isFull()?", "opts": ["front == rear", "(front == 0 && rear == SIZE - 1) || (rear + 1 == front)", "rear == SIZE", "front == -1 || front > rear"], "ans": 1, "treeSvg": false, "id": "Q116", "num": 116}, {"chapter": "Ch 4: Queue", "q": "In the array-based Circular Queue implementation, what is isEmpty() defined as?", "opts": ["return front == -1;", "return rear == -1;", "return front > rear;", "return (rear + 1) % SIZE == front;"], "ans": 0, "treeSvg": false, "id": "Q117", "num": 117}, {"chapter": "Ch 4: Queue", "q": "In the array-based Circular Queue dequeue() function, what happens when front == rear (the last element is removed)?", "opts": ["front is incremented modulo SIZE", "front = rear = -1;", "rear is set to 0", "front is set to SIZE - 1"], "ans": 1, "treeSvg": false, "id": "Q118", "num": 118}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Circular Queue implementation, which single pointer is stored as a private member of CircularQueue?", "opts": ["Node* head;", "Node* rear;", "Node* current;", "Node* tail;"], "ans": 1, "treeSvg": false, "id": "Q119", "num": 119}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Circular Queue implementation, how is the front node accessed from rear when the queue is non-empty?", "opts": ["rear->prev", "rear->next", "rear->data", "rear->next->next"], "ans": 1, "treeSvg": false, "id": "Q120", "num": 120}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Circular Queue enqueue(int value) function, what does the very first node point to when inserted into an empty queue?", "opts": ["nullptr", "Itself (newNode->next = newNode)", "rear->next", "A sentinel head node"], "ans": 1, "treeSvg": false, "id": "Q121", "num": 121}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Circular Queue display() function, which loop structure is used to traverse from front until returning to front?", "opts": ["A for loop from 0 to SIZE", "A do-while loop advancing temp = temp->next while (temp != rear->next)", "A while loop checking temp != nullptr", "A recursive function with no base case"], "ans": 1, "treeSvg": false, "id": "Q122", "num": 122}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Priority Queue implementation, how are nodes ordered within the list?", "opts": ["Strictly in FIFO order of arrival", "In sorted order based on priority so the highest-priority element is at the front", "In reverse alphabetical order of data values", "In a circular ring where rear points to front"], "ans": 1, "treeSvg": false, "id": "Q123", "num": 123}, {"chapter": "Ch 4: Queue", "q": "In the linked-list Priority Queue enqueue(int data, int priority) function, when is the new node inserted directly at the front of the list?", "opts": ["Only when priority is equal to 0", "When the queue is empty (front == nullptr) OR the new node has higher priority than front (priority > front->priority)", "Only when the new node has lower priority than every existing node", "Whenever front->next is nullptr"], "ans": 1, "treeSvg": false, "id": "Q124", "num": 124}, {"chapter": "Ch 5: Tree", "q": "What is the length of a path consisting of a sequence of nodes m1, m2, ..., mk in a tree?", "opts": ["k", "k - 1", "k + 1", "2k"], "ans": 1, "treeSvg": false, "id": "Q125", "num": 125}, {"chapter": "Ch 5: Tree", "q": "In a tree, what is the height of any leaf node?", "opts": ["-1", "0", "1", "Equal to the height of the tree"], "ans": 3, "treeSvg": false, "id": "Q126", "num": 126}, {"chapter": "Ch 5: Tree", "q": "What is the depth of the root node in a tree?", "opts": ["-1", "0", "1", "Equal to the number of children of the root"], "ans": 1, "treeSvg": false, "id": "Q127", "num": 127}, {"chapter": "Ch 5: Tree", "q": "How is the degree of a node defined in a tree?", "opts": ["The number of ancestors of the node", "The depth of the node from the root", "The number of children (or subtrees) of the node", "The length of the longest path from the node to a leaf"], "ans": 2, "treeSvg": false, "id": "Q128", "num": 128}, {"chapter": "Ch 5: Tree", "q": "How is the degree of an entire tree determined?", "opts": ["The total number of edges in the tree", "The height of the root node", "The maximum degree among all nodes in the tree", "The number of leaf nodes"], "ans": 2, "treeSvg": false, "id": "Q129", "num": 129}, {"chapter": "Ch 5: Tree", "q": "Nodes that share the same parent in a tree are called:", "opts": ["Ancestors", "Siblings", "Descendants", "Leaves"], "ans": 1, "treeSvg": false, "id": "Q130", "num": 130}, {"chapter": "Ch 5: Tree", "q": "What defines a binary tree?", "opts": ["A tree in which every internal node has exactly two children", "A tree in which no node can have more than two children (0, 1, or 2)", "A tree in which all leaf nodes are at the same level", "A tree whose nodes are strictly sorted in ascending order"], "ans": 1, "treeSvg": false, "id": "Q131", "num": 131}, {"chapter": "Ch 5: Tree", "q": "In the C++ Node structure, what are the three members of a binary tree node?", "opts": ["int value, Node* parent, Node* next", "int data, Node* left, Node* right", "int key, int height, Node* child", "int data, Node* prev, Node* next"], "ans": 1, "treeSvg": false, "id": "Q132", "num": 132}, {"chapter": "Ch 5: Tree", "q": "When are two binary trees T and T' considered similar?", "opts": ["When they contain the exact same node values", "When they have the same number of leaf nodes", "When they have the same structure", "When both are binary search trees"], "ans": 2, "treeSvg": false, "id": "Q133", "num": 133}, {"chapter": "Ch 5: Tree", "q": "When are two binary trees T and T' considered copies of each other?", "opts": ["When they have the same height", "When they have a similar structure and the same content at corresponding nodes", "When one is a mirror image of the other", "When they have the same in-order traversal"], "ans": 1, "treeSvg": false, "id": "Q134", "num": 134}, {"chapter": "Ch 5: Tree", "q": "In what order does recursive pre-order traversal visit nodes in a non-empty binary tree?", "opts": ["Left subtree, Root node, Right subtree", "Root node, Left subtree, Right subtree", "Left subtree, Right subtree, Root node", "Right subtree, Root node, Left subtree"], "ans": 1, "treeSvg": false, "id": "Q135", "num": 135}, {"chapter": "Ch 5: Tree", "q": "In what order does recursive in-order traversal visit nodes in a non-empty binary tree?", "opts": ["Root node, Left subtree, Right subtree", "Left subtree, Root node, Right subtree", "Left subtree, Right subtree, Root node", "Right subtree, Left subtree, Root node"], "ans": 1, "treeSvg": false, "id": "Q136", "num": 136}, {"chapter": "Ch 5: Tree", "q": "In what order does recursive post-order traversal visit nodes in a non-empty binary tree?", "opts": ["Left subtree, Root node, Right subtree", "Root node, Right subtree, Left subtree", "Left subtree, Right subtree, Root node", "Right subtree, Left subtree, Root node"], "ans": 2, "treeSvg": false, "id": "Q137", "num": 137}, {"chapter": "Ch 5: Tree", "q": "In the recursive node_count(node *root) function, what does it return when root is NULL?", "opts": ["-1", "0", "1", "node_count(root->left)"], "ans": 1, "treeSvg": false, "id": "Q138", "num": 138}, {"chapter": "Ch 5: Tree", "q": "Which search approach explores as deeply as possible along each branch before backtracking, using pre-order, in-order, or post-order traversal?", "opts": ["Breadth-First Search (BFS)", "Depth-First Search (DFS)", "Binary Search on an array", "Linear Search"], "ans": 1, "treeSvg": false, "id": "Q139", "num": 139}, {"chapter": "Ch 5: Tree", "q": "Which data structure is used to implement Breadth-First Search (BFS) level-by-level traversal?", "opts": ["Stack", "Queue", "Hash Table", "Priority Heap"], "ans": 1, "treeSvg": false, "id": "Q140", "num": 140}, {"chapter": "Ch 5: Tree", "q": "What is the ordering property of a Binary Search Tree (BST) for any given node?", "opts": ["Left subtree values are greater than the node's value; right subtree values are smaller", "All values in the left subtree are less than the node's value; all values in the right subtree are greater", "Every node's value equals the sum of its children", "Values increase strictly from root to leaf along every path"], "ans": 1, "treeSvg": false, "id": "Q141", "num": 141}, {"chapter": "Ch 5: Tree", "q": "What does an in-order traversal of a Binary Search Tree produce?", "opts": ["Elements in reverse sorted order", "Elements in sorted (ascending) order", "Elements grouped by tree level", "Only the leaf nodes"], "ans": 1, "treeSvg": false, "id": "Q142", "num": 142}, {"chapter": "Ch 5: Tree", "q": "When inserting a new value into a Binary Search Tree using the standard insertion algorithm, where is the new node always placed?", "opts": ["At the root, shifting existing nodes down", "As a leaf node at a null position", "As the leftmost child of the root", "Between two existing internal nodes"], "ans": 1, "treeSvg": false, "id": "Q143", "num": 143}, {"chapter": "Ch 5: Tree", "q": "In the BST search algorithm, what happens when the target key is smaller than the current node's value?", "opts": ["Search terminates and returns false", "The search moves to the current node's left child", "The search moves to the current node's right child", "The current node is replaced with the key"], "ans": 1, "treeSvg": false, "id": "Q144", "num": 144}, {"chapter": "Ch 5: Tree", "q": "When inserting the sequence 43, 10, 79, 90, 12, 54, 11, 9, 50 into an initially empty BST , which node becomes the root?", "opts": ["10", "43", "79", "50"], "ans": 1, "treeSvg": false, "id": "Q145", "num": 145}, {"chapter": "Ch 5: Tree", "q": "In the visual BST insertion with tree root 100, left child 20, right child 500, and children 10 and 30 under 20, where is key = 40 inserted?", "opts": ["As the left child of 10", "As the right child of 30", "As the left child of 500", "As the right child of 20"], "ans": 1, "treeSvg": false, "id": "Q146", "num": 146}, {"chapter": "Ch 5: Tree", "q": "According to the BST deletion, what are the three deletion cases?", "opts": ["Root node, internal node, leaf node", "No children, one child, two children", "Left child, right child, both children", "Empty tree, single-node tree, full tree"], "ans": 1, "treeSvg": false, "id": "Q147", "num": 147}, {"chapter": "Ch 5: Tree", "q": "When deleting a node with two children in a Binary Search Tree, with which node is it replaced?", "opts": ["The root node of the tree", "Its inorder successor or inorder predecessor", "Its leftmost descendant only", "The node with the largest value in the entire tree"], "ans": 1, "treeSvg": false, "id": "Q148", "num": 148}, {"chapter": "Ch 5: Tree", "q": "Which node is the root of the visual tree shown?", "opts": ["Q2", "Q1", "Q4", "Q7"], "ans": 1, "treeSvg": true, "id": "Q149", "num": 149}, {"chapter": "Ch 5: Tree", "q": "Which nodes in the visual tree are leaf nodes (degree 0)?", "opts": ["Q1, Q2, and Q3", "Q2 and Q3", "Q4, Q5, Q6, and Q7", "Q1 and Q7"], "ans": 2, "treeSvg": true, "id": "Q150", "num": 150}, {"chapter": "Ch 5: Tree", "q": "What is the height of the visual tree shown?", "opts": ["0", "1", "2", "3"], "ans": 2, "treeSvg": true, "id": "Q151", "num": 151}, {"chapter": "Ch 5: Tree", "q": "What is the path length from root Q1 to leaf Q5?", "opts": ["1", "2", "3", "4"], "ans": 1, "treeSvg": true, "id": "Q152", "num": 152}, {"chapter": "Ch 5: Tree", "q": "Which nodes are siblings of Q4 in the visual tree?", "opts": ["Q1 and Q2", "Q5 only", "Q6 and Q7", "Q3 only"], "ans": 1, "treeSvg": true, "id": "Q153", "num": 153}, {"chapter": "Ch 5: Tree", "q": "If the visual tree represents a valid Binary Search Tree with unique integer keys, which traversal order visits the nodes in ascending sorted order?", "opts": ["Pre-order traversal", "Post-order traversal", "In-order traversal", "Reverse level-order traversal"], "ans": 2, "treeSvg": true, "id": "Q154", "num": 154}, {"chapter": "Ch 5: Tree", "q": "In a Breadth-First Search (BFS) starting from root Q1, in what order are the first three nodes visited?", "opts": ["Q1, Q2, Q4", "Q1, Q2, Q3", "Q4, Q2, Q1", "Q1, Q3, Q7"], "ans": 1, "treeSvg": true, "id": "Q155", "num": 155}, {"chapter": "Ch 5: Tree", "q": "What is the pre-order traversal sequence of the visual tree shown?", "opts": ["Q4, Q2, Q5, Q1, Q6, Q3, Q7", "Q1, Q2, Q4, Q5, Q3, Q6, Q7", "Q4, Q5, Q2, Q6, Q7, Q3, Q1", "Q1, Q2, Q3, Q4, Q5, Q6, Q7"], "ans": 1, "treeSvg": true, "id": "Q156", "num": 156}, {"chapter": "Ch 5: Tree", "q": "What is the in-order traversal sequence of the visual tree shown?", "opts": ["Q1, Q2, Q4, Q5, Q3, Q6, Q7", "Q4, Q5, Q2, Q6, Q7, Q3, Q1", "Q4, Q2, Q5, Q1, Q6, Q3, Q7", "Q7, Q3, Q6, Q1, Q5, Q2, Q4"], "ans": 2, "treeSvg": true, "id": "Q157", "num": 157}, {"chapter": "Ch 5: Tree", "q": "What is the post-order traversal sequence of the visual tree shown?", "opts": ["Q4, Q5, Q2, Q6, Q7, Q3, Q1", "Q4, Q2, Q5, Q1, Q6, Q3, Q7", "Q1, Q2, Q4, Q5, Q3, Q6, Q7", "Q1, Q3, Q7, Q6, Q2, Q5, Q4"], "ans": 0, "treeSvg": true, "id": "Q158", "num": 158}, {"chapter": "Ch 5: Tree", "q": "What is the degree of the visual tree shown?", "opts": ["0", "2", "3", "7"], "ans": 1, "treeSvg": true, "id": "Q159", "num": 159}, {"chapter": "Ch 5: Tree", "q": "If the visual tree represents a valid Binary Search Tree (BST) with distinct integer keys, which node contains the largest value in the entire tree?", "opts": ["Q1", "Q4", "Q6", "Q7"], "ans": 3, "treeSvg": true, "id": "Q160", "num": 160}, {"chapter": "Search Algorithms", "q": "How does a sequential search begin when looking for an item in a list or array?", "opts": ["At the middle of the list/array", "At the end of the list/array", "At the beginning of the list/array", "At the largest element in the list/array"], "ans": 2, "treeSvg": false, "id": "Q161", "num": 161}, {"chapter": "Search Algorithms", "q": "What is the Big-O time complexity of sequential search?", "opts": ["O(1)", "O(log2 n)", "O(n)", "O(n^2)"], "ans": 2, "treeSvg": false, "id": "Q162", "num": 162}, {"chapter": "Search Algorithms", "q": "What strategy does the binary search algorithm use to locate an item in a list?", "opts": ["Greedy selection", "Divide-and-conquer", "Exhaustive linear scan", "Depth-first recursion only"], "ans": 1, "treeSvg": false, "id": "Q163", "num": 163}, {"chapter": "Search Algorithms", "q": "What precondition does the binary search algorithm assume about the array being searched?", "opts": ["The items in the array are sorted", "All elements in the array are negative", "The array length is a prime number", "The array contains no duplicate values"], "ans": 0, "treeSvg": false, "id": "Q164", "num": 164}, {"chapter": "Search Algorithms", "q": "What is the Big-O time complexity of binary search?", "opts": ["O(n)", "O(log2 n)", "O(n log2 n)", "O(1)"], "ans": 1, "treeSvg": false, "id": "Q165", "num": 165}, {"chapter": "Search Algorithms", "q": "In the binary search algorithm, how is the middle index mid computed from left and right?", "opts": ["(right - left) * 2", "(left + right) / 2", "(left * right) / 2", "right - left"], "ans": 1, "treeSvg": false, "id": "Q166", "num": 166}, {"chapter": "Search Algorithms", "q": "In the C++ BinSearch function, what happens when item > list[mid]?", "opts": ["right = mid - 1;", "left = mid + 1;", "index = mid; return true;", "The loop immediately returns false"], "ans": 1, "treeSvg": false, "id": "Q167", "num": 167}, {"chapter": "Search Algorithms", "q": "In the C++ BinSearch function, what happens when item < list[mid]?", "opts": ["left = mid + 1;", "right = mid - 1;", "left = mid;", "right = mid;"], "ans": 1, "treeSvg": false, "id": "Q168", "num": 168}, {"chapter": "Search Algorithms", "q": "In the C++ BinSearch function, what condition terminates the while loop when the item is not found?", "opts": ["left > right (since the loop runs while left <= right)", "mid == 0", "index == -1", "item == 0"], "ans": 0, "treeSvg": false, "id": "Q169", "num": 169}, {"chapter": "Search Algorithms", "q": "What is the Big-O time complexity listed for Binary Search Tree (BST) search?", "opts": ["O(1)", "O(log2 n)", "O(n^2)", "O(2^n)"], "ans": 1, "treeSvg": false, "id": "Q170", "num": 170}, {"chapter": "Search Algorithms", "q": "In the recursive search(Node *root, int id) function, what is returned if root == NULL?", "opts": ["true", "false", "-1", "root->data"], "ans": 1, "treeSvg": false, "id": "Q171", "num": 171}, {"chapter": "Search Algorithms", "q": "In the recursive search(Node *root, int id) function, if root is not NULL and root->data != id, which subtrees are searched?", "opts": ["Only root->left", "Only root->right", "root->left if not found, and root->right if still not found", "Neither subtree is searched"], "ans": 2, "treeSvg": false, "id": "Q172", "num": 172}, {"chapter": "Search Algorithms", "q": "When performing a sequential search for an item that is not present in a list of n elements, how far does the search continue?", "opts": ["It stops after n/2 elements", "It continues until the entire list/array has been searched", "It jumps by steps of sqrt(n)", "It immediately returns true"], "ans": 1, "treeSvg": false, "id": "Q173", "num": 173}, {"chapter": "Search Algorithms", "q": "In a sequential search of a list of n elements, when does the best-case scenario (1 comparison) occur?", "opts": ["When the item is at the last index n - 1", "When the item is at the very first index 0", "When the item is not present in the list", "When the list is sorted in descending order"], "ans": 1, "treeSvg": false, "id": "Q174", "num": 174}, {"chapter": "Search Algorithms", "q": "In a sorted array of n elements, what is the maximum number of comparisons (worst-case) required by binary search before concluding an item is found or not found?", "opts": ["n", "n / 2", "Approximately log2(n)", "n^2"], "ans": 2, "treeSvg": false, "id": "Q175", "num": 175}, {"chapter": "Search Algorithms", "q": "In the C++ BinSearch function, what happens to the reference parameter index when item == list[mid]?", "opts": ["index is set to 0", "index is set to mid and the function returns true", "index is decremented by 1", "index is set to -1 and the function returns false"], "ans": 1, "treeSvg": false, "id": "Q176", "num": 176}, {"chapter": "Search Algorithms", "q": "Why does binary search require the array to be sorted before execution?", "opts": ["To guarantee that every element is an integer", "To safely discard half of the remaining search space based on comparing the target with the middle element", "To avoid using loop variables like left and right", "To ensure sequential access from index 0 to n - 1"], "ans": 1, "treeSvg": false, "id": "Q177", "num": 177}, {"chapter": "Search Algorithms", "q": "In a sorted list of length 12 (indices 0 through 11), what is the index of the middle element when left = 0 and right = 11 using integer division (left + right) / 2?", "opts": ["4", "5", "6", "7"], "ans": 1, "treeSvg": false, "id": "Q178", "num": 178}, {"chapter": "Sorting Algorithms", "q": "Why is Selection Sort useful for programs where swaps are expensive?", "opts": ["Because it requires no comparisons between elements", "Because it uses fewer swaps than insertion sort", "Because it runs in O(log n) worst-case time", "Because it only works on linked lists"], "ans": 1, "treeSvg": false, "id": "Q179", "num": 179}, {"chapter": "Sorting Algorithms", "q": "In the step-by-step Selection Sort algorithm, what happens when comparing a smaller element (ascending order) to the selected element?", "opts": ["The smaller element is discarded", "The two elements are swapped", "The loop terminates immediately", "Both elements are incremented by 1"], "ans": 1, "treeSvg": false, "id": "Q180", "num": 180}, {"chapter": "Sorting Algorithms", "q": "How does Bubble Sort operate on adjacent elements in an array?", "opts": ["It divides the array into four equal halves", "It operates in pairs and swaps smaller or bigger elements as needed", "It builds a binary search tree first", "It selects the minimum element and places it at the end"], "ans": 1, "treeSvg": false, "id": "Q181", "num": 181}, {"chapter": "Sorting Algorithms", "q": "What is the Worst Case Time Complexity of Bubble Sort?", "opts": ["O(n)", "O(log n)", "O(n*n)", "O(n log n)"], "ans": 2, "treeSvg": false, "id": "Q182", "num": 182}, {"chapter": "Sorting Algorithms", "q": "When does the Worst Case Time Complexity of Bubble Sort occur?", "opts": ["When the array is already sorted", "When the entire array is reverse sorted", "When the array has only one element", "When all elements are equal to zero"], "ans": 1, "treeSvg": false, "id": "Q183", "num": 183}, {"chapter": "Sorting Algorithms", "q": "In the C++ bubbleSort(int arr[], int n) implementation, when are arr[j] and arr[j + 1] swapped?", "opts": ["if (arr[j] < arr[j + 1])", "if (arr[j] > arr[j + 1])", "if (arr[j] == arr[j + 1])", "if (arr[j] >= arr[j + 1])"], "ans": 1, "treeSvg": false, "id": "Q184", "num": 184}, {"chapter": "Sorting Algorithms", "q": "In the Bubble Sort with initial array [40, 10, 20, 30, 50], what is the result after the first comparison/swap of 40 and 10?", "opts": ["[10, 40, 20, 30, 50]", "[40, 20, 10, 30, 50]", "[10, 20, 30, 40, 50]", "[20, 10, 40, 30, 50]"], "ans": 0, "treeSvg": false, "id": "Q185", "num": 185}, {"chapter": "Sorting Algorithms", "q": "Does Selection Sort perform on large lists?", "opts": ["It is the fastest sorting algorithm for large lists", "It is not efficient on large lists and is used as part of complicated algorithms", "It runs in O(n) worst-case time on large lists", "It requires no comparisons on large lists"], "ans": 1, "treeSvg": false, "id": "Q186", "num": 186}, {"chapter": "Sorting Algorithms", "q": "In the Bubble Sort with { 2, 67, 39, 1 }, what sequence is shown after the Second Pass?", "opts": ["1, 2, 39, 67", "2, 1, 39, 67", "67, 39, 2, 1", "1, 39, 2, 67"], "ans": 1, "treeSvg": false, "id": "Q187", "num": 187}]};
+    const ALL_BY_ID = {};
+    RAW_DATA.main.forEach(q => ALL_BY_ID[q.id] = q);
+
+    const CHAPTER_ORDER = [
+      'Ch 1: Arrays',
+      'Ch 2: Linked List',
+      'Ch 3: Recursion',
+      'Ch 4: Stack',
+      'Ch 4: Queue',
+      'Ch 5: Tree',
+      'Search Algorithms',
+      'Sorting Algorithms'
+    ];
+
+    const STORAGE_KEY = 'ds_mcqs_app_state_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const EXAM1_SIZE = Math.ceil(RAW_DATA.main.length / 2); // 94
+    const EXAM2_SIZE = RAW_DATA.main.length - EXAM1_SIZE;    // 93
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    let modalOnConfirm = null;
+    function openModal({ title, body, confirmText = 'تأكيد', confirmClass = 'bg-teal-600 hover:bg-teal-700', onConfirm }) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmText;
+      btn.className = 'px-4 py-2 rounded-xl text-sm font-bold text-white transition-colors ' + confirmClass;
+      modalOnConfirm = onConfirm;
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+    function closeModal() {
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+      modalOnConfirm = null;
+    }
+
+    function createFreshSplit() {
+      const ids = shuffleArray(RAW_DATA.main.map(q => q.id));
+      return {
+        exam1: ids.slice(0, EXAM1_SIZE),
+        exam2: ids.slice(EXAM1_SIZE)
+      };
+    }
+
+    function defaultState() {
+      return {
+        theme: 'light',
+        settings: { instantFeedback: false, shuffleOptions: true },
+        split: createFreshSplit(),
+        results: { exam1: null, exam2: null },
+        inProgress: { exam1: null, exam2: null },
+        mistakeIds: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const s = { ...defaultState(), ...parsed };
+        if (!s.split || !Array.isArray(s.split.exam1) || !Array.isArray(s.split.exam2) ||
+            s.split.exam1.length !== EXAM1_SIZE || s.split.exam2.length !== EXAM2_SIZE) {
+          s.split = createFreshSplit();
+        }
+        s.settings = { ...defaultState().settings, ...(parsed.settings || {}) };
+        s.results = { ...defaultState().results, ...(parsed.results || {}) };
+        s.inProgress = { ...defaultState().inProgress, ...(parsed.inProgress || {}) };
+        if (!Array.isArray(s.mistakeIds)) s.mistakeIds = [];
+        return s;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let activeSession = null;
+    let timerInterval = null;
+    let currentReviewFilter = 'wrong';
+    let lastFinishedSession = null;
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+    applyTheme();
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    function showView(viewId) {
+      ['homeView', 'quizView', 'resultsView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    function renderHome() {
+      stopTimer();
+      showView('homeView');
+
+      const set1 = new Set(state.split.exam1);
+      const overlap = state.split.exam2.filter(id => set1.has(id)).length;
+      document.getElementById('noDupBadge').textContent =
+        overlap === 0
+          ? `تم التحقق: 0 أسئلة مكررة بين الاختبارين (${EXAM1_SIZE} + ${EXAM2_SIZE} = ${RAW_DATA.main.length})`
+          : `تحذير: يوجد ${overlap} سؤال مكرر`;
+
+      document.getElementById('instantFeedbackToggle').checked = !!state.settings.instantFeedback;
+      document.getElementById('shuffleOptionsToggle').checked = !!state.settings.shuffleOptions;
+
+      const done1 = state.results.exam1 ? 1 : 0;
+      const done2 = state.results.exam2 ? 1 : 0;
+      document.getElementById('statCompleted').textContent = `${done1 + done2} / 2`;
+      document.getElementById('statMistakes').textContent = String(state.mistakeIds.length);
+      const pcts = [state.results.exam1, state.results.exam2].filter(Boolean).map(r => r.pct);
+      document.getElementById('statBest').textContent = pcts.length ? Math.max(...pcts) + '%' : '—';
+
+      document.getElementById('mistakesCountPill').textContent = `${state.mistakeIds.length} سؤال`;
+      document.getElementById('startMistakesQuizBtn').disabled = state.mistakeIds.length === 0;
+      document.getElementById('clearMistakesBtn').disabled = state.mistakeIds.length === 0;
+
+      const container = document.getElementById('examCardsContainer');
+      const examsMeta = [
+        { key: 'exam1', title: 'الاختبار الأول (Exam 1)', accent: 'teal', ids: state.split.exam1 },
+        { key: 'exam2', title: 'الاختبار الثاني (Exam 2)', accent: 'cyan', ids: state.split.exam2 }
+      ];
+
+      container.innerHTML = examsMeta.map(meta => {
+        const res = state.results[meta.key];
+        const prog = state.inProgress[meta.key];
+        const progAnswered = prog ? Object.keys(prog.answers || {}).length : 0;
+        const total = meta.ids.length;
+
+        let badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">لم يبدأ بعد</span>`;
+        if (prog && progAnswered > 0 && !res) {
+          badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">قيد التقدم (${progAnswered}/${total})</span>`;
+        } else if (res) {
+          const good = res.pct >= 75;
+          badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${good ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'}">مكتمل: ${res.correct}/${total} (${res.pct}%)</span>`;
+        }
+
+        const primaryLabel = prog ? `استكمال الاختبار (${progAnswered}/${total})` : (res ? 'إعادة الاختبار (ترتيب عشوائي)' : 'ابدأ الاختبار الآن');
+        const btnBg = meta.accent === 'teal' ? 'bg-teal-600 hover:bg-teal-700' : 'bg-cyan-600 hover:bg-cyan-700';
+
+        // Tree SVG count inside this exam
+        const treeCnt = meta.ids.filter(id => ALL_BY_ID[id]?.treeSvg).length;
+
+        return `
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">${meta.title}</h2>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">${total} سؤال عشوائي بدون تكرار</p>
+                </div>
+                ${badgeHtml}
+              </div>
+
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300">كل الاختبارات مخلوطة عشوائياً</span>
+                ${treeCnt > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300">يتضمن ${treeCnt} أسئلة برسمة Tree</span>` : ''}
+              </div>
+
+              ${res ? `
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 flex items-center justify-between text-xs">
+                  <span class="text-slate-600 dark:text-slate-300 font-semibold">آخر نتيجة: <strong class="text-emerald-600 dark:text-emerald-400">${res.correct} صح</strong> • <strong class="text-rose-600 dark:text-rose-400">${res.wrong} خطأ</strong></span>
+                  <span class="text-slate-500 dark:text-slate-400 tabular-nums">${formatTime(res.elapsedSec)}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-start-exam="${meta.key}" class="flex-1 py-3 px-4 rounded-xl ${btnBg} text-white font-bold text-sm shadow-sm transition-all">
+                ${primaryLabel}
+              </button>
+              ${res ? `
+                <button type="button" data-view-result="${meta.key}" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  مراجعة الأخطاء
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-start-exam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.startExam;
+          if (state.inProgress[key]) resumeSession(key);
+          else startNewSession(key);
+        });
+      });
+
+      container.querySelectorAll('[data-view-result]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.viewResult;
+          if (state.results[key]) {
+            lastFinishedSession = state.results[key];
+            renderResults(state.results[key], state.results[key].wrong > 0 ? 'wrong' : 'all');
+          }
+        });
+      });
+
+      // Render chapters overview
+      const chCounts = {};
+      RAW_DATA.main.forEach(q => chCounts[q.chapter] = (chCounts[q.chapter] || 0) + 1);
+      const ovEl = document.getElementById('chaptersOverview');
+      ovEl.innerHTML = CHAPTER_ORDER.filter(ch => chCounts[ch]).map(ch => `
+        <button type="button" data-ch-quiz="${escapeHtml(ch)}" class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 hover:border-teal-400 dark:hover:border-teal-500 p-3 text-right transition-colors">
+          <div class="ltr-block font-bold text-xs text-slate-800 dark:text-slate-100 truncate">${escapeHtml(ch)}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${chCounts[ch]} سؤال • اضغط للاختبار</div>
+        </button>
+      `).join('');
+
+      ovEl.querySelectorAll('[data-ch-quiz]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = btn.dataset.chQuiz;
+          const ids = RAW_DATA.main.filter(q => q.chapter === ch).map(q => q.id);
+          startNewSession('chapter', ids, ch);
+        });
+      });
+    }
+
+    function buildSessionQuestions(questionIds, shuffleOpts) {
+      return shuffleArray(questionIds).map(id => {
+        let perm = [0, 1, 2, 3];
+        if (shuffleOpts) perm = shuffleArray(perm);
+        return { id, perm };
+      });
+    }
+
+    function startNewSession(key, customIds = null, customTitle = null) {
+      let ids = customIds;
+      let title = customTitle;
+      if (key === 'exam1') { ids = state.split.exam1; title = `الاختبار الأول (${EXAM1_SIZE} سؤال)`; }
+      else if (key === 'exam2') { ids = state.split.exam2; title = `الاختبار الثاني (${EXAM2_SIZE} سؤال)`; }
+
+      if (!ids || ids.length === 0) {
+        showToast('لا توجد أسئلة متاحة لهذا الاختبار');
+        return;
+      }
+
+      activeSession = {
+        key,
+        title,
+        items: buildSessionQuestions(ids, state.settings.shuffleOptions),
+        currentIndex: 0,
+        answers: {},
+        flags: {},
+        elapsedSec: 0,
+        instantFeedback: !!state.settings.instantFeedback
+      };
+
+      if (key === 'exam1' || key === 'exam2') {
+        state.inProgress[key] = activeSession;
+        saveState();
+      }
+      openQuizView();
+    }
+
+    function resumeSession(key) {
+      activeSession = state.inProgress[key];
+      if (!activeSession) { startNewSession(key); return; }
+      openQuizView();
+    }
+
+    function openQuizView() {
+      showView('quizView');
+      document.getElementById('quizTitle').textContent = activeSession.title;
+      document.getElementById('questionGridPanel').classList.add('hidden');
+
+      stopTimer();
+      document.getElementById('timerDisplay').textContent = formatTime(activeSession.elapsedSec);
+      timerInterval = setInterval(() => {
+        if (!activeSession) return;
+        activeSession.elapsedSec++;
+        document.getElementById('timerDisplay').textContent = formatTime(activeSession.elapsedSec);
+        if (activeSession.elapsedSec % 10 === 0 && (activeSession.key === 'exam1' || activeSession.key === 'exam2')) {
+          saveState();
+        }
+      }, 1000);
+
+      renderQuestion();
+      renderGrid();
+    }
+
+    function renderQuestion() {
+      if (!activeSession) return;
+      const total = activeSession.items.length;
+      const idx = activeSession.currentIndex;
+      const item = activeSession.items[idx];
+      const q = ALL_BY_ID[item.id];
+      const userAns = activeSession.answers[item.id];
+      const hasAnswered = userAns !== undefined;
+      const isFlagged = !!activeSession.flags[item.id];
+
+      document.getElementById('quizSubtitle').textContent = `سؤال ${idx + 1} من ${total}`;
+      const answeredTotal = Object.keys(activeSession.answers).length;
+      const pct = total ? Math.round((answeredTotal / total) * 100) : 0;
+      document.getElementById('answeredCountLabel').textContent = `تمت الإجابة على ${answeredTotal} من ${total}`;
+      document.getElementById('progressPctLabel').textContent = `${pct}%`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('qIndexBadge').textContent = `سؤال #${idx + 1}`;
+      document.getElementById('qOrigIdBadge').textContent = q.id;
+      document.getElementById('qChapterBadge').textContent = q.chapter;
+
+      const flagBtn = document.getElementById('flagBtn');
+      const flagText = document.getElementById('flagBtnText');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-xs font-bold text-amber-700 dark:text-amber-300 transition-colors';
+        flagText.textContent = 'محدد للمراجعة';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors';
+        flagText.textContent = 'تحديد للمراجعة';
+      }
+
+      document.getElementById('questionText').textContent = q.q;
+      document.getElementById('visualTreeBox').classList.toggle('hidden', !q.treeSvg);
+
+      const showFeedback = activeSession.instantFeedback && hasAnswered;
+      const optsContainer = document.getElementById('optionsContainer');
+      optsContainer.innerHTML = item.perm.map((origIdx, dispIdx) => {
+        const isSelected = userAns === origIdx;
+        const isCorrectOpt = q.ans === origIdx;
+
+        let cardCls = 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-teal-400 dark:hover:border-teal-500 hover:bg-teal-50/40 dark:hover:bg-teal-950/30';
+        let letterCls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+        let statusIcon = '';
+
+        if (showFeedback) {
+          if (isCorrectOpt) {
+            cardCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+            letterCls = 'bg-emerald-600 text-white';
+            statusIcon = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>`;
+          } else if (isSelected && !isCorrectOpt) {
+            cardCls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+            letterCls = 'bg-rose-600 text-white';
+            statusIcon = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+          } else {
+            cardCls = 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 opacity-65';
+          }
+        } else if (isSelected) {
+          cardCls = 'border-teal-600 bg-teal-50 dark:bg-teal-950/50 ring-2 ring-teal-500/20';
+          letterCls = 'bg-teal-600 text-white';
+        }
+
+        return `
+          <button type="button" data-orig-opt="${origIdx}" class="option-card w-full flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left focus:outline-none ${cardCls}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${letterCls}">${LETTERS[dispIdx]}</span>
+            <span class="flex-1 text-sm sm:text-base font-medium leading-snug">${escapeHtml(q.opts[origIdx])}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      optsContainer.querySelectorAll('[data-orig-opt]').forEach(btn => {
+        btn.addEventListener('click', () => selectOption(parseInt(btn.dataset.origOpt, 10)));
+      });
+
+      const fbBox = document.getElementById('instantFeedbackBox');
+      if (showFeedback) {
+        const isRight = userAns === q.ans;
+        fbBox.classList.remove('hidden');
+        if (isRight) {
+          fbBox.className = 'rounded-2xl p-4 text-sm font-bold border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200';
+          fbBox.textContent = 'إجابة صحيحة! أحسنت 👏';
+        } else {
+          fbBox.className = 'rounded-2xl p-4 text-sm font-bold border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200';
+          fbBox.innerHTML = `إجابة خاطئة. الإجابة الصحيحة هي: <span class="ltr-block inline-block underline">${escapeHtml(q.opts[q.ans])}</span>`;
+        }
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = idx === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (idx === total - 1) {
+        nextBtn.textContent = 'مراجعة وإنهاء';
+      } else {
+        nextBtn.innerHTML = `التالي <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+      }
+    }
+
+    function selectOption(origOptIdx) {
+      if (!activeSession) return;
+      const item = activeSession.items[activeSession.currentIndex];
+      activeSession.answers[item.id] = origOptIdx;
+      if (activeSession.key === 'exam1' || activeSession.key === 'exam2') saveState();
+      renderQuestion();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      if (!activeSession) return;
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = activeSession.items.map((item, i) => {
+        const answered = activeSession.answers[item.id] !== undefined;
+        const flagged = !!activeSession.flags[item.id];
+        const isCurrent = i === activeSession.currentIndex;
+
+        let cls = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+        if (flagged) {
+          cls = 'bg-amber-400 border-amber-500 text-slate-900';
+        } else if (answered) {
+          if (activeSession.instantFeedback) {
+            const right = activeSession.answers[item.id] === ALL_BY_ID[item.id].ans;
+            cls = right ? 'bg-emerald-600 border-emerald-700 text-white' : 'bg-rose-600 border-rose-700 text-white';
+          } else {
+            cls = 'bg-teal-600 border-teal-700 text-white';
+          }
+        }
+        if (isCurrent) cls += ' ring-2 ring-offset-2 ring-teal-500 dark:ring-offset-slate-900';
+
+        return `<button type="button" data-jump="${i}" class="h-9 rounded-lg border font-bold text-xs tabular-nums transition-transform hover:scale-105 ${cls}">${i + 1}</button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSession.currentIndex = parseInt(btn.dataset.jump, 10);
+          renderQuestion();
+          renderGrid();
+        });
+      });
+    }
+
+    function finalizeQuiz() {
+      if (!activeSession) return;
+      stopTimer();
+
+      let correct = 0, wrong = 0, skipped = 0;
+      const chStats = {};
+      const records = [];
+
+      activeSession.items.forEach(item => {
+        const q = ALL_BY_ID[item.id];
+        const userAns = activeSession.answers[item.id];
+        const ch = q.chapter;
+        if (!chStats[ch]) chStats[ch] = { total: 0, correct: 0 };
+        chStats[ch].total++;
+
+        let status = 'skipped';
+        if (userAns === undefined) {
+          skipped++;
+        } else if (userAns === q.ans) {
+          correct++;
+          chStats[ch].correct++;
+          status = 'correct';
+        } else {
+          wrong++;
+          status = 'wrong';
+        }
+
+        records.push({
+          id: q.id,
+          chapter: ch,
+          userAns: userAns !== undefined ? userAns : null,
+          correctAns: q.ans,
+          status
+        });
+      });
+
+      const total = activeSession.items.length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      const resultObj = {
+        key: activeSession.key,
+        title: activeSession.title,
+        total, correct, wrong, skipped, pct,
+        elapsedSec: activeSession.elapsedSec,
+        chStats, records,
+        finishedAt: Date.now()
+      };
+
+      const mistakeSet = new Set(state.mistakeIds);
+      records.forEach(r => {
+        if (r.status === 'wrong') mistakeSet.add(r.id);
+        if (r.status === 'correct' && activeSession.key === 'mistakes') mistakeSet.delete(r.id);
+      });
+      state.mistakeIds = Array.from(mistakeSet);
+
+      if (activeSession.key === 'exam1' || activeSession.key === 'exam2') {
+        state.results[activeSession.key] = resultObj;
+        state.inProgress[activeSession.key] = null;
+      }
+      saveState();
+
+      lastFinishedSession = resultObj;
+      activeSession = null;
+
+      if (pct >= 75 && typeof confetti === 'function') {
+        try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } }); } catch (e) {}
+      }
+
+      renderResults(resultObj, wrong > 0 ? 'wrong' : (skipped > 0 ? 'skipped' : 'all'));
+    }
+
+    function gradeLabel(pct) {
+      if (pct >= 90) return { label: 'ممتاز جداً', msg: 'أداء رائع ومتميز! مستوعب المادة بشكل قوي جداً.' };
+      if (pct >= 80) return { label: 'ممتاز', msg: 'شغل ممتاز! راجع الأخطاء البسيطة عشان توصل للـ 100%.' };
+      if (pct >= 70) return { label: 'جيد جداً', msg: 'مستوى جميل، مراجعة سريعة للأخطاء هتفرق معاك جداً.' };
+      if (pct >= 60) return { label: 'جيد', msg: 'بداية كويسة، أعد اختبار الأخطاء لتثبيت المفاهيم.' };
+      return { label: 'يحتاج مراجعة', msg: 'لا تقلق! راجع الأسئلة الخاطئة بالأسفل وأعد حلّها وهتتحسن بسرعة.' };
+    }
+
+    function renderResults(res, defaultFilter = 'wrong') {
+      stopTimer();
+      showView('resultsView');
+      currentReviewFilter = defaultFilter;
+
+      const info = gradeLabel(res.pct);
+      document.getElementById('resultTitle').textContent = `نتيجة ${res.title}`;
+      document.getElementById('resultPct').textContent = `${res.pct}%`;
+      document.getElementById('resultGrade').textContent = info.label;
+      document.getElementById('resultMessage').textContent = info.msg;
+
+      document.getElementById('resCorrect').textContent = String(res.correct);
+      document.getElementById('resWrong').textContent = String(res.wrong);
+      document.getElementById('resSkipped').textContent = String(res.skipped);
+      document.getElementById('resTime').textContent = formatTime(res.elapsedSec);
+
+      const circumference = 2 * Math.PI * 52;
+      const offset = circumference - (res.pct / 100) * circumference;
+      const ring = document.getElementById('scoreRing');
+      ring.style.strokeDashoffset = String(offset);
+      ring.setAttribute('class', 'fill-none transition-all duration-700 ' +
+        (res.pct >= 75 ? 'stroke-emerald-500' : res.pct >= 50 ? 'stroke-teal-600' : 'stroke-rose-500'));
+
+      const retakeWrongBtn = document.getElementById('retakeWrongBtn');
+      const retryIds = res.records.filter(r => r.status === 'wrong' || r.status === 'skipped').map(r => r.id);
+      if (retryIds.length > 0) {
+        retakeWrongBtn.classList.remove('hidden');
+        retakeWrongBtn.textContent = `إعادة اختبار الأخطاء فقط (${retryIds.length})`;
+      } else {
+        retakeWrongBtn.classList.add('hidden');
+      }
+
+      const goOtherBtn = document.getElementById('goOtherExamBtn');
+      if (res.key === 'exam1') {
+        goOtherBtn.classList.remove('hidden');
+        goOtherBtn.textContent = `الانتقال للاختبار الثاني (${EXAM2_SIZE} سؤال جديد)`;
+      } else if (res.key === 'exam2') {
+        goOtherBtn.classList.remove('hidden');
+        goOtherBtn.textContent = 'الانتقال للاختبار الأول';
+      } else {
+        goOtherBtn.classList.add('hidden');
+      }
+
+      const chCard = document.getElementById('chapterBreakdownCard');
+      const chBars = document.getElementById('chapterBreakdownBars');
+      const order = CHAPTER_ORDER.filter(k => res.chStats[k]);
+      if (order.length > 0) {
+        chCard.classList.remove('hidden');
+        chBars.innerHTML = order.map(k => {
+          const st = res.chStats[k];
+          const p = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+          const barColor = p >= 75 ? 'bg-emerald-500' : p >= 50 ? 'bg-teal-500' : 'bg-rose-500';
+          return `
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold gap-2">
+                <span class="ltr-block text-slate-700 dark:text-slate-200 truncate">${escapeHtml(k)}</span>
+                <span class="text-slate-500 dark:text-slate-400 shrink-0">${st.correct}/${st.total} (${p}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full rounded-full ${barColor}" style="width: ${p}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        chCard.classList.add('hidden');
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      if (!lastFinishedSession) return;
+      const res = lastFinishedSession;
+
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const f = btn.dataset.filter;
+        const count = f === 'all' ? res.records.length : res.records.filter(r => r.status === f).length;
+        const labelMap = { wrong: 'الأخطاء فقط', skipped: 'غير المجابة', correct: 'الصحيحة', all: 'الكل' };
+        btn.textContent = `${labelMap[f]} (${count})`;
+        if (f === currentReviewFilter) {
+          btn.className = 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-teal-600 bg-teal-600 text-white transition-colors';
+        } else {
+          btn.className = 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+        }
+      });
+
+      const listEl = document.getElementById('reviewList');
+      const filtered = currentReviewFilter === 'all'
+        ? res.records
+        : res.records.filter(r => r.status === currentReviewFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-8 text-center text-sm font-bold text-slate-500 dark:text-slate-400">لا توجد أسئلة في هذا التصنيف 🎉</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(rec => {
+        const q = ALL_BY_ID[rec.id];
+        const statusMeta = rec.status === 'correct'
+          ? { text: 'إجابة صحيحة', cls: 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20', pill: 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300' }
+          : rec.status === 'wrong'
+            ? { text: 'إجابة خاطئة', cls: 'border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/20', pill: 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300' }
+            : { text: 'غير مجاب', cls: 'border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/20', pill: 'bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300' };
+
+        return `
+          <div class="rounded-2xl border p-4 sm:p-5 space-y-3 ${statusMeta.cls}">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${statusMeta.pill}">${statusMeta.text}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 ltr-block">${q.id}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 ltr-block">${escapeHtml(q.chapter)}</span>
+            </div>
+            <div class="ltr-block font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">${escapeHtml(q.q)}</div>
+            <div class="space-y-1.5 text-xs sm:text-sm ltr-block">
+              ${rec.status === 'wrong' ? `
+                <div class="flex items-start gap-2 text-rose-700 dark:text-rose-300 font-semibold">
+                  <span class="shrink-0">✕ Your answer:</span>
+                  <span>${escapeHtml(q.opts[rec.userAns])}</span>
+                </div>
+              ` : ''}
+              <div class="flex items-start gap-2 text-emerald-700 dark:text-emerald-300 font-bold">
+                <span class="shrink-0">✓ Correct answer:</span>
+                <span>${escapeHtml(q.opts[rec.correctAns])}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('navHomeBtn').addEventListener('click', () => {
+      if (activeSession && (activeSession.key === 'exam1' || activeSession.key === 'exam2')) saveState();
+      activeSession = null;
+      renderHome();
+    });
+
+    document.getElementById('instantFeedbackToggle').addEventListener('change', e => {
+      state.settings.instantFeedback = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById('shuffleOptionsToggle').addEventListener('change', e => {
+      state.settings.shuffleOptions = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById('reshuffleAllBtn').addEventListener('click', () => {
+      openModal({
+        title: `توزيع عشوائي جديد (${EXAM1_SIZE} / ${EXAM2_SIZE})`,
+        body: 'سيتم إعادة خلط جميع الـ 187 سؤال وتقسيمهم إلى اختبارين جديدين تماماً بدون أي تكرار. سيتم تصفير التقدم الحالي في الاختبارين (مع الاحتفاظ بسجل الأخطاء المحفوظة).',
+        confirmText: 'نعم، وزّع من جديد',
+        onConfirm: () => {
+          state.split = createFreshSplit();
+          state.inProgress.exam1 = null;
+          state.inProgress.exam2 = null;
+          state.results.exam1 = null;
+          state.results.exam2 = null;
+          saveState();
+          renderHome();
+          showToast('تم إنشاء توزيع عشوائي جديد بدون تكرار!');
+        }
+      });
+    });
+
+    document.getElementById('startMistakesQuizBtn').addEventListener('click', () => {
+      if (state.mistakeIds.length === 0) return;
+      startNewSession('mistakes', state.mistakeIds, `مراجعة الأخطاء (${state.mistakeIds.length} سؤال)`);
+    });
+
+    document.getElementById('clearMistakesBtn').addEventListener('click', () => {
+      openModal({
+        title: 'مسح سجل الأخطاء',
+        body: 'هل تريد مسح جميع الأسئلة المحفوظة في قائمة الأخطاء؟',
+        confirmText: 'مسح السجل',
+        confirmClass: 'bg-rose-600 hover:bg-rose-700',
+        onConfirm: () => {
+          state.mistakeIds = [];
+          saveState();
+          renderHome();
+          showToast('تم مسح سجل الأخطاء');
+        }
+      });
+    });
+
+    document.getElementById('exitQuizBtn').addEventListener('click', () => {
+      if (activeSession && (activeSession.key === 'exam1' || activeSession.key === 'exam2')) {
+        saveState();
+        showToast('تم حفظ تقدمك بنجاح');
+      }
+      activeSession = null;
+      renderHome();
+    });
+
+    document.getElementById('toggleGridBtn').addEventListener('click', () => {
+      document.getElementById('questionGridPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('flagBtn').addEventListener('click', () => {
+      if (!activeSession) return;
+      const item = activeSession.items[activeSession.currentIndex];
+      if (activeSession.flags[item.id]) delete activeSession.flags[item.id];
+      else activeSession.flags[item.id] = true;
+      if (activeSession.key === 'exam1' || activeSession.key === 'exam2') saveState();
+      renderQuestion();
+      renderGrid();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (!activeSession || activeSession.currentIndex <= 0) return;
+      activeSession.currentIndex--;
+      renderQuestion();
+      renderGrid();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (!activeSession) return;
+      if (activeSession.currentIndex < activeSession.items.length - 1) {
+        activeSession.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      } else {
+        promptFinishQuiz();
+      }
+    });
+
+    function promptFinishQuiz() {
+      if (!activeSession) return;
+      const total = activeSession.items.length;
+      const answered = Object.keys(activeSession.answers).length;
+      const left = total - answered;
+      if (left > 0) {
+        openModal({
+          title: 'إنهاء الاختبار؟',
+          body: `لا يزال هناك ${left} سؤال لم تقم بالإجابة عليه من أصل ${total}. هل تريد الإنهاء وعرض النتيجة الآن؟`,
+          confirmText: 'إنهاء وعرض النتيجة',
+          confirmClass: 'bg-emerald-600 hover:bg-emerald-700',
+          onConfirm: finalizeQuiz
+        });
+      } else {
+        finalizeQuiz();
+      }
+    }
+
+    document.getElementById('finishQuizBtn').addEventListener('click', promptFinishQuiz);
+
+    document.getElementById('retakeWrongBtn').addEventListener('click', () => {
+      if (!lastFinishedSession) return;
+      const retryIds = lastFinishedSession.records.filter(r => r.status === 'wrong' || r.status === 'skipped').map(r => r.id);
+      if (retryIds.length === 0) return;
+      startNewSession('mistakes', retryIds, `إعادة الأخطاء (${retryIds.length} سؤال)`);
+    });
+
+    document.getElementById('retakeSameBtn').addEventListener('click', () => {
+      if (!lastFinishedSession) return;
+      const key = lastFinishedSession.key;
+      if (key === 'mistakes' || key === 'chapter') {
+        startNewSession(key, lastFinishedSession.records.map(r => r.id), lastFinishedSession.title);
+      } else {
+        startNewSession(key);
+      }
+    });
+
+    document.getElementById('goOtherExamBtn').addEventListener('click', () => {
+      if (!lastFinishedSession) return;
+      const target = lastFinishedSession.key === 'exam1' ? 'exam2' : 'exam1';
+      if (state.inProgress[target]) resumeSession(target);
+      else startNewSession(target);
+    });
+
+    document.getElementById('backToHomeFromResBtn').addEventListener('click', renderHome);
+
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentReviewFilter = btn.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      const fn = modalOnConfirm;
+      closeModal();
+      if (typeof fn === 'function') fn();
+    });
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!activeSession || document.getElementById('quizView').classList.contains('hidden')) return;
+      if (!document.getElementById('modalOverlay').classList.contains('hidden')) return;
+
+      const key = e.key.toUpperCase();
+      const item = activeSession.items[activeSession.currentIndex];
+      if (['1', '2', '3', '4'].includes(key)) {
+        selectOption(item.perm[parseInt(key, 10) - 1]);
+      } else if (LETTERS.includes(key)) {
+        selectOption(item.perm[LETTERS.indexOf(key)]);
+      } else if (e.key === 'ArrowLeft' || e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('nextBtn').click();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        document.getElementById('prevBtn').click();
+      }
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>
